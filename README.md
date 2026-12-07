@@ -28,7 +28,7 @@ This PoC demonstrates how EasyMM can offer clients **verifiable AI market making
 ## Core Capabilities (PoC)
 
 - ✅ **EasyMM Adapter** — clean interface that receives market-making decisions from EasyMM engines
-- ✅ **Epistemic Verification Gate** — hard policy first; then the market data the decision relies on must be a *Verified Fact* for the public [Gravit Verifier](https://github.com/gravit-open-network-foundation/verifier) v0.7.0: signed records from ≥ 2 independent, registered data operators, bound to exactly that snapshot, fresh. The agent's self-reported confidences are recorded but never used to approve.
+- ✅ **Epistemic Verification Gate** — hard policy first; then the market data the decision relies on must be a *Verified Fact* for the public [Gravit Verifier](https://github.com/gon-foundation/verifier) v0.9.0: signed records from ≥ 2 independent, registered data operators, bound to exactly that snapshot, fresh. The agent's self-reported confidences are recorded but never used to approve.
 - ✅ **Reasoning Lineage** — full trace of why a quote size / spread / skew was chosen
 - ⬜ **Grok / Multi-LLM Validation** — planned, not implemented (an earlier version marked it as done)
 - ✅ **Cryptographic Attestation** — SHA-256 trace over the claim, lineage and policy checks, reproducible (uses the claim's own timestamp)
@@ -121,7 +121,7 @@ gravit-easymm-poc/
 ```bash
 git clone https://github.com/gravit-open-network-foundation/gravit-easymm-poc.git
 cd gravit-easymm-poc
-make setup PYTHON=python3.12   # installs the Gravit Verifier at tag v0.7.0
+make setup PYTHON=python3.12   # installs the Gravit Verifier at tag v0.9.0
 make run                       # 8 scenarios -> results/pilot-results.json
 make test
 ```
@@ -177,3 +177,7 @@ https://github.com/GravitOpenNetwork
 
 *Hard Markets. Verifiable Wins.*
 # gravit-easymm-poc
+
+## Re-run with verifier v0.9.0
+
+7 Dec 2026: `make test` passes (8 of 8), and `make run` and `make observe` reproduce the committed result files byte for byte.
